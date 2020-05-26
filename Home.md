@@ -1,5 +1,3 @@
-# Welcome to the Video Store API wiki!
-
 Here we will list every endpoint for this API.
 
 Every endpoint must serve JSON data, and must use HTTP response codes to indicate the status of the request.
