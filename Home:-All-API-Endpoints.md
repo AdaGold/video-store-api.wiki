@@ -4,7 +4,7 @@ Here we will list every endpoint for this API.
 
 Every endpoint must serve JSON data, and must use HTTP response codes to indicate the status of the request.
 
-### Error Handling Requirements for Every Endpoint
+## Error Handling Requirements for Every Endpoint
 
 It's crucial for all APIs to be able to handle errors. For every required endpoint described in this project, handle errors in this pattern.
 
@@ -36,17 +36,17 @@ For this project, the list of errors should be formatted like this:
 
 All errors your API can return should be covered by at least one controller test case.
 
-### Wave 1: Customers and Videos
+# Wave 1: Customers and Videos
 
-#### `GET` `/customers`
+## `GET` `/customers`
 
 Lists all existing customers and details about each customer.
 
-##### Required Arguments
+#### Required Arguments
 
 No arguments to this request
 
-##### Response
+#### Response
 
 Typical success response:
 
@@ -73,18 +73,18 @@ Status: `200`
 ]
 ```
 
-##### Errors & Edge Cases to Check
+#### Errors & Edge Cases to Check
 
 - The API should return an empty array and a status `200` if there are no customers.
 
-#### `GET /videos`
+## `GET /videos`
 Lists all existing videos and details about each video.
 
-##### Required Arguments
+#### Required Arguments
 
 No arguments to this request
 
-##### Response
+#### Response
 
 Typical success response:
 
@@ -107,20 +107,20 @@ Status: `200`
 ]
 ```
 
-##### Errors & Edge Cases to Check
+#### Errors & Edge Cases to Check
 
 - The API should return an empty array and a status `200` if there are no videos.
 
-#### `GET /video/:id`
+## `GET /video/:id`
 Gives back details about specific video in the store's inventory.
 
-##### Required Arguments
+#### Required Arguments
 
 Arg | Type | Details
 --- | --- | ---
 `id` | integer | The id of the video
 
-##### Response
+#### Response
 
 Typical success response:
 
@@ -136,14 +136,14 @@ Status: `200`
 }
 ```
 
-##### Errors & Edge Cases to Check
+#### Errors & Edge Cases to Check
 
 - The API should return back detailed errors and a status `404: Not Found` if this video does not exist.
 
-#### `POST /videos`
+## `POST /videos`
 Creates a new video with the given params.
 
-##### Required Request Body Parameters
+#### Required Request Body Parameters
 
 Request Body Param | Type | Details
 --- | --- | ---
@@ -153,7 +153,7 @@ Request Body Param | Type | Details
 `total_inventory` | integer | The total quantity of this video in the store
 `available_inventory` | integer | The available quantity of this video in the store
 
-##### Response
+#### Response
 
 Typical success response, where `id` is the id of the new video:
 
@@ -165,17 +165,17 @@ Status: `201: Created`
 }
 ```
 
-##### Errors & Edge Cases to Check
+#### Errors & Edge Cases to Check
 
 - The API should return back detailed errors and a status `400: Bad Request` if the video does not have any of the required fields to be valid.
 
-##### Hint: Params Not Nested
+#### Hint: Params Not Nested
 
 Are you having trouble creating a new video? Look at the structure of the request body for the request. In Rails, the Rails convention for passing in params often relied on a specific nested structure. For example, when we created a book in Ada Books, our book params data from our new book form came in nested, like `{book: {title: 'Alice in Wonderland'}}`. How are the API expectations different?
 
-### Wave 2: Making Rentals with Checking In and Checking Out
+# Wave 2: Making Rentals with Checking In and Checking Out
 
-#### `POST /rentals/check-out`
+## `POST /rentals/check-out`
 
 [Checks out](https://www.merriam-webster.com/dictionary/checkout) a video to a customer, and updates the data in the database as such.
 
@@ -184,14 +184,14 @@ When successful, this request should:
 - decrease the video's `available_inventory` by one
 - create a due date. The rental's due date is the seven days from the current date.
 
-##### Required Request Body Parameters
+#### Required Request Body Parameters
 
 Request Body Param | Type | Details
 --- | --- | ---
 `customer_id` | integer | ID of the customer attempting to check out this video
 `video_id` | integer | ID of the video to be checked out
 
-##### Response
+#### Response
 
 Typical success response:
 
@@ -207,27 +207,27 @@ Status: `200`
 }
 ```
 
-##### Errors & Edge Cases to Check
+#### Errors & Edge Cases to Check
 
 - The API should return back detailed errors and a status `404: Not Found` if the customer does not exist
 - The API should return back detailed errors and a status `404: Not Found` if the video does not exist
 - The API should return back detailed errors and a status `400: Bad Request` if the video does not have any available inventory before check out
 
-#### `POST /rentals/check-in`
+## `POST /rentals/check-in`
 [Checks in](https://www.merriam-webster.com/dictionary/check-in) a video to a customer, and updates the data in the database as such.
 
 When successful, this request should:
 - decrease the customer's `videos_checked_out_count` by one
 - increase the video's `available_inventory` by one
 
-##### Required Request Body Parameters
+#### Required Request Body Parameters
 
 Request Body Param | Type | Details
 --- | --- | ---
 `customer_id` | integer | ID of the customer attempting to check out this video
 `video_id` | integer | ID of the video to be checked out
 
-##### Response
+#### Response
 
 Typical success response:
 
@@ -242,12 +242,12 @@ Status: `200`
 }
 ```
 
-##### Errors & Edge Cases to Check
+#### Errors & Edge Cases to Check
 
 - The API should return back detailed errors and a status `404: Not Found` if the customer does not exist
 - The API should return back detailed errors and a status `404: Not Found` if the video does not exist
 
-## Optional Enhancements
+# Optional Enhancements
 These really are **optional** - if you've gotten here and you have time left, that means you're moving speedy fast!
 
 ### Query Parameters
