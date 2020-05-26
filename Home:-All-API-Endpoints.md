@@ -4,7 +4,7 @@ Here we will list every endpoint for this API.
 
 Every endpoint must serve JSON data, and must use HTTP response codes to indicate the status of the request.
 
-# Error Handling Requirements for Every Endpoint
+### Error Handling Requirements for Every Endpoint
 
 It's crucial for all APIs to be able to handle errors. For every required endpoint described in this project, handle errors in this pattern.
 
@@ -17,24 +17,36 @@ For this project, the list of errors should be formatted like this:
 ```json
 {
   "errors": {
-    "title": ["Movie 'Revenge of the Gnomes' not found"]
+    "available_inventory": [
+      "can't be blank",
+      "is not a number"
+    ]
   }
 }
+
+// ...or...
+
+{
+    "errors": [
+        "Not Found"
+    ]
+}
+
 ```
 
 All errors your API can return should be covered by at least one controller test case.
 
-# Wave 1: Customers and Movies
+### Wave 1: Customers and Videos
 
-## `GET` `/customers`
+#### `GET` `/customers`
 
 Lists all existing customers and details about each customer.
 
-#### Required Arguments
+##### Required Arguments
 
 No arguments to this request
 
-#### Response
+##### Response
 
 Typical success response:
 
@@ -61,18 +73,18 @@ Status: `200`
 ]
 ```
 
-#### Errors & Edge Cases to Check
+##### Errors & Edge Cases to Check
 
 - The API should return an empty array and a status `200` if there are no customers.
 
-## `GET /videos`
+#### `GET /videos`
 Lists all existing videos and details about each video.
 
-#### Required Arguments
+##### Required Arguments
 
 No arguments to this request
 
-#### Response
+##### Response
 
 Typical success response:
 
@@ -83,30 +95,32 @@ Status: `200`
   {
     "id": 1,
     "title": "Blacksmith Of The Banished",
-    "release_date": "1979-01-18"
+    "release_date": "1979-01-18",
+    "available_inventory": 9
   },
   {
     "id": 2,
     "title": "Savior Of The Curse",
-    "release_date": "2010-11-05"
+    "release_date": "2010-11-05",
+    "available_inventory": 1
   }
 ]
 ```
 
-#### Errors & Edge Cases to Check
+##### Errors & Edge Cases to Check
 
 - The API should return an empty array and a status `200` if there are no videos.
 
-## `GET /video/:id`
+#### `GET /video/:id`
 Gives back details about specific video in the store's inventory.
 
-#### Required Arguments
+##### Required Arguments
 
 Arg | Type | Details
 --- | --- | ---
 `id` | integer | The id of the video
 
-#### Response
+##### Response
 
 Typical success response:
 
@@ -122,14 +136,14 @@ Status: `200`
 }
 ```
 
-#### Errors & Edge Cases to Check
+##### Errors & Edge Cases to Check
 
-- The API should return back detailed errors and a status `404` if this video does not exist.
+- The API should return back detailed errors and a status `404: Not Found` if this video does not exist.
 
-## `POST /videos`
+#### `POST /videos`
 Creates a new video with the given params.
 
-#### Required Request Body Parameters
+##### Required Request Body Parameters
 
 Request Body Param | Type | Details
 --- | --- | ---
@@ -139,7 +153,7 @@ Request Body Param | Type | Details
 `total_inventory` | integer | The total quantity of this video in the store
 `available_inventory` | integer | The available quantity of this video in the store
 
-#### Response
+##### Response
 
 Typical success response, where `id` is the id of the new video:
 
@@ -151,13 +165,17 @@ Status: `201: Created`
 }
 ```
 
-#### Errors & Edge Cases to Check
+##### Errors & Edge Cases to Check
 
 - The API should return back detailed errors and a status `400: Bad Request` if the video does not have any of the required fields to be valid.
 
-# Wave 2: Making Rentals with Checking In and Checking Out
+##### Hint: Params Not Nested
 
-## `POST /rentals/check-out`
+Are you having trouble creating a new video? Look at the structure of the request body for the request. In Rails, the Rails convention for passing in params often relied on a specific nested structure. For example, when we created a book in Ada Books, our book params data from our new book form came in nested, like `{book: {title: 'Alice in Wonderland'}}`. How are the API expectations different?
+
+### Wave 2: Making Rentals with Checking In and Checking Out
+
+#### `POST /rentals/check-out`
 
 [Checks out](https://www.merriam-webster.com/dictionary/checkout) a video to a customer, and updates the data in the database as such.
 
@@ -166,14 +184,14 @@ When successful, this request should:
 - decrease the video's `available_inventory` by one
 - create a due date. The rental's due date is the seven days from the current date.
 
-#### Required Request Body Parameters
+##### Required Request Body Parameters
 
 Request Body Param | Type | Details
 --- | --- | ---
 `customer_id` | integer | ID of the customer attempting to check out this video
 `video_id` | integer | ID of the video to be checked out
 
-#### Response
+##### Response
 
 Typical success response:
 
@@ -189,31 +207,27 @@ Status: `200`
 }
 ```
 
-#### Errors & Edge Cases to Check
+##### Errors & Edge Cases to Check
 
-- The API should return back detailed errors and a status `400: Bad Request` if the customer does not exist
-- The API should return back detailed errors and a status `400: Bad Request` if the video does not exist
+- The API should return back detailed errors and a status `404: Not Found` if the customer does not exist
+- The API should return back detailed errors and a status `404: Not Found` if the video does not exist
 - The API should return back detailed errors and a status `400: Bad Request` if the video does not have any available inventory before check out
 
-#### Hint: Params Not Nested
-
-Look at the structure of the request body. In Rails, the Rails convention for passing in params often relied on a specific nested structure. For example, when we created a book in Ada Books, our book params data from our new book form came in nested, like `{book: {title: 'Alice in Wonderland'}}`. How are the API expectations different?
-
-## `POST /rentals/check-in`
+#### `POST /rentals/check-in`
 [Checks in](https://www.merriam-webster.com/dictionary/check-in) a video to a customer, and updates the data in the database as such.
 
 When successful, this request should:
 - decrease the customer's `videos_checked_out_count` by one
 - increase the video's `available_inventory` by one
 
-#### Required Request Body Parameters
+##### Required Request Body Parameters
 
 Request Body Param | Type | Details
 --- | --- | ---
 `customer_id` | integer | ID of the customer attempting to check out this video
 `video_id` | integer | ID of the video to be checked out
 
-#### Response
+##### Response
 
 Typical success response:
 
@@ -228,15 +242,15 @@ Status: `200`
 }
 ```
 
-#### Errors & Edge Cases to Check
+##### Errors & Edge Cases to Check
 
-- The API should return back detailed errors and a status `400: Bad Request` if the customer does not exist
-- The API should return back detailed errors and a status `400: Bad Request` if the video does not exist
+- The API should return back detailed errors and a status `404: Not Found` if the customer does not exist
+- The API should return back detailed errors and a status `404: Not Found` if the video does not exist
 
-# Optional Enhancements
+## Optional Enhancements
 These really are **optional** - if you've gotten here and you have time left, that means you're moving speedy fast!
 
-## Query Parameters
+### Query Parameters
 Any endpoint that returns a list should accept 3 _optional_ [query parameters](http://guides.rubyonrails.org/action_controller_overview.html#parameters):
 
 | Name   | Value   | Description
@@ -257,19 +271,19 @@ Things to note:
 - Sorting by ID is the rails default
 - Possible sort fields:
   - Customers can be sorted by `name`, `registered_at` and `postal_code`
-  - Movies can be sorted by `title` and `release_date`
+  - Videos can be sorted by `title` and `release_date`
   - Overdue rentals can be sorted by `title`, `name`, `checkout_date` and `due_date`
 - If the client requests both sorting and pagination, pagination should be relative to the sorted order
 - Check out the [will_paginate gem](https://github.com/mislav/will_paginate)
 
-## More Endpoints: Inventory Management
+### More Endpoints: Inventory Management
 All these endpoints should support all 3 query parameters. All fields are sortable.
 
-### `GET /rentals/overdue`
-List all customers with overdue movies
+#### `GET /rentals/overdue`
+List all customers with overdue videos
 
 Fields to return:
-- `movie_id`
+- `video_id`
 - `title`
 - `customer_id`
 - `name`
@@ -277,11 +291,11 @@ Fields to return:
 - `checkout_date`
 - `due_date`
 
-### `GET /movies/:id/current`
-List customers that have _currently_ checked out a copy of the film
+#### `GET /videos/:id/current`
+List customers that have _currently_ checked out a copy of the video
 
 URI parameters:
-- `id`: Movie identifier
+- `id`: Video identifier
 
 Fields to return:
 - `customer_id`
@@ -290,11 +304,11 @@ Fields to return:
 - `checkout_date`
 - `due_date`
 
-### `GET /movies/:id/history`
-List customers that have checked out a copy of the film _in the past_
+#### `GET /videos/:id/history`
+List customers that have checked out a copy of the video _in the past_
 
 URI parameters:
-- `id`: Movie identifier
+- `id`: Video identifier
 
 Fields to return:
 - `customer_id`
@@ -303,8 +317,8 @@ Fields to return:
 - `checkout_date`
 - `due_date`
 
-### `GET /customers/:id/current`
-List the movies a customer _currently_ has checked out
+#### `GET /customers/:id/current`
+List the videos a customer _currently_ has checked out
 
 URI parameters:
 - `id`: Customer ID
@@ -314,8 +328,8 @@ Fields to return:
 - `checkout_date`
 - `due_date`
 
-### `GET /customers/:id/history`
-List the movies a customer has checked out _in the past_
+#### `GET /customers/:id/history`
+List the videos a customer has checked out _in the past_
 
 URI parameters:
 - `id`: Customer ID
