@@ -171,7 +171,7 @@ Status: `201: Created`
 
 Are you having trouble creating a new video? Look at the structure of the request body for the request. In Rails, the Rails convention for passing in params often relied on a specific nested structure. For example, when we created a book in Ada Books, our book params data from our new book form came in nested, like `{book: {title: 'Alice in Wonderland'}}`. How are the API expectations different?
 
-# Wave 2: Making Rentals with Checking In and Checking Out
+# **Optional** Wave 2: Making Rentals with Checking In and Checking Out
 
 ## `POST /rentals/check-out`
 
@@ -245,7 +245,7 @@ Status: `200`
 - The API should return back detailed errors and a status `404: Not Found` if the customer does not exist
 - The API should return back detailed errors and a status `404: Not Found` if the video does not exist
 
-# Optional Enhancements
+# More Optional Enhancements
 These really are **optional** - if you've gotten here and you have time left, that means you're moving speedy fast!
 
 ### Query Parameters
